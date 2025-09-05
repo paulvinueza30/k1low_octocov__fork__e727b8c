@@ -298,13 +298,47 @@ func (r *Report) Load(path string) error {
 	return nil
 }
 
+func searchCoverageReportPaths(paths []string) ([]string, error) {
+	covPaths := []string{}
+	for _, p := range paths {
+		if _, err := os.Stat(p); err == nil {
+			// path
+			pp, err := filepath.Abs(p)
+			if err != nil {
+				return nil, err
+			}
+			covPaths = append(covPaths, pp)
+			continue
+		}
+		// glob
+		m, err := filepath.Glob(p)
+		if err != nil {
+			return nil, err
+		}
+		if len(m) > 0 {
+			for _, pp := range m {
+				pa, err := filepath.Abs(pp)
+				if err != nil {
+					return nil, err
+				}
+				covPaths = append(covPaths, pa)
+			}
+		}
+	}
+	return lo.Uniq(covPaths), nil
+}
+
 func (r *Report) MeasureCoverage(paths, exclude []string) error {
-	if len(paths) == 0 {
+	covPaths, err := searchCoverageReportPaths(paths)
+	if err != nil {
+		return err
+	}
+	if len(covPaths) == 0 {
 		return fmt.Errorf("coverage report not found: %s", paths)
 	}
 
 	var cerr *multierror.Error
-	for _, path := range paths {
+	for _, path := range covPaths {
 		cov, rp, err := challengeParseReport(path)
 		if err != nil {
 			cerr = multierror.Append(cerr, err)
@@ -322,8 +356,8 @@ func (r *Report) MeasureCoverage(paths, exclude []string) error {
 	}
 
 	// fallback load report.json
-	if r.Coverage == nil && len(paths) == 1 {
-		path := paths[0]
+	if r.Coverage == nil && len(covPaths) == 1 {
+		path := covPaths[0]
 		if err := r.Load(path); err != nil {
 			cerr = multierror.Append(cerr, err)
 			return cerr

@@ -106,6 +106,13 @@ func TestMeasureCoverage(t *testing.T) {
 			0,
 			true,
 		},
+		{
+			[]string{
+				filepath.Join(coverageTestdataDir(t), "gocover", "*"),
+			},
+			1,
+			false,
+		},
 	}
 	for _, tt := range tests {
 		r := &Report{}
@@ -409,7 +416,7 @@ func TestMergeExecutionTimes(t *testing.T) {
 		{[]gh.Step{}, 0},
 		{
 			[]gh.Step{
-				gh.Step{
+				{
 					StartedAt:   time.Date(2006, 1, 2, 15, 4, 5, 0, time.UTC),
 					CompletedAt: time.Date(2006, 1, 2, 15, 15, 5, 0, time.UTC),
 				},
@@ -418,11 +425,11 @@ func TestMergeExecutionTimes(t *testing.T) {
 		},
 		{
 			[]gh.Step{
-				gh.Step{
+				{
 					StartedAt:   time.Date(2006, 1, 2, 15, 4, 5, 0, time.UTC),
 					CompletedAt: time.Date(2006, 1, 2, 15, 15, 5, 0, time.UTC),
 				},
-				gh.Step{
+				{
 					StartedAt:   time.Date(2006, 1, 2, 16, 4, 5, 0, time.UTC),
 					CompletedAt: time.Date(2006, 1, 2, 16, 15, 5, 0, time.UTC),
 				},
@@ -431,11 +438,11 @@ func TestMergeExecutionTimes(t *testing.T) {
 		},
 		{
 			[]gh.Step{
-				gh.Step{
+				{
 					StartedAt:   time.Date(2006, 1, 2, 15, 4, 5, 0, time.UTC),
 					CompletedAt: time.Date(2006, 1, 2, 15, 15, 5, 0, time.UTC),
 				},
-				gh.Step{
+				{
 					StartedAt:   time.Date(2006, 1, 2, 15, 5, 5, 0, time.UTC),
 					CompletedAt: time.Date(2006, 1, 2, 15, 14, 5, 0, time.UTC),
 				},
@@ -444,11 +451,11 @@ func TestMergeExecutionTimes(t *testing.T) {
 		},
 		{
 			[]gh.Step{
-				gh.Step{
+				{
 					StartedAt:   time.Date(2006, 1, 2, 15, 4, 5, 0, time.UTC),
 					CompletedAt: time.Date(2006, 1, 2, 15, 15, 5, 0, time.UTC),
 				},
-				gh.Step{
+				{
 					StartedAt:   time.Date(2006, 1, 2, 15, 5, 5, 0, time.UTC),
 					CompletedAt: time.Date(2006, 1, 2, 15, 16, 5, 0, time.UTC),
 				},
@@ -457,15 +464,15 @@ func TestMergeExecutionTimes(t *testing.T) {
 		},
 		{
 			[]gh.Step{
-				gh.Step{
+				{
 					StartedAt:   time.Date(2006, 1, 2, 15, 4, 5, 0, time.UTC),
 					CompletedAt: time.Date(2006, 1, 2, 15, 15, 5, 0, time.UTC),
 				},
-				gh.Step{
+				{
 					StartedAt:   time.Date(2006, 1, 2, 15, 5, 5, 0, time.UTC),
 					CompletedAt: time.Date(2006, 1, 2, 15, 16, 5, 0, time.UTC),
 				},
-				gh.Step{
+				{
 					StartedAt:   time.Date(2006, 1, 2, 15, 3, 5, 0, time.UTC),
 					CompletedAt: time.Date(2006, 1, 2, 15, 13, 5, 0, time.UTC),
 				},
